@@ -1,0 +1,7 @@
+# Built programs
+*.exe
+*.pdb
+# Your own zones and app choices
+settings.xml
+# Shortcuts contain local paths
+*.lnk
