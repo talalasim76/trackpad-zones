@@ -57,7 +57,18 @@ namespace TrackpadZones
         public List<Zone> Zones = new List<Zone>();
 
         /// <summary>Kept beside the program, so the whole folder can be moved or deleted as one.</summary>
-        public static string DefaultPath { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "settings.xml"); } }
+        public static string DefaultPath
+        { get { return PathFor(AppDomain.CurrentDomain.BaseDirectory, Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)); } }
+
+        /// <summary>
+        /// A settings.xml beside the program wins (portable use). Otherwise settings live in the user's
+        /// profile, so moving the program or downloading a newer one keeps them.
+        /// </summary>
+        public static string PathFor(string programFolder, string appData)
+        {
+            string beside = Path.Combine(programFolder, "settings.xml");
+            return File.Exists(beside) ? beside : Path.Combine(appData, "TrackpadZones", "settings.xml");
+        }
 
         public static List<Zone> DefaultZones()
         {
@@ -98,6 +109,7 @@ namespace TrackpadZones
 
         public void Save(string path)
         {
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)));
             string tmp = path + ".tmp";
             using (var s = File.Create(tmp)) new XmlSerializer(typeof(Config)).Serialize(s, this);
             if (File.Exists(path)) File.Replace(tmp, path, null); else File.Move(tmp, path);

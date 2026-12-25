@@ -55,6 +55,9 @@ static class T {
     ours.Clear(); ms = mics(true, true, true); Microphones.Toggle(ms, "a", ours); Ok("mic: all muted after a restart comes back", st(ms) == "ooo");
     ours.Clear(); ms = mics(false, false, false); ((FakeMic)ms[2]).Stuck = true; r1 = Microphones.Toggle(ms, "a", ours); Ok("mic: warns if one stays live", r1.Contains("Couldn't"));
     ours.Clear(); ms = mics(false, false, false); Microphones.Toggle(ms, "a", ours); ms.RemoveAt(1); Microphones.Toggle(ms, "gone", ours); Ok("mic: unplugging one is fine", st(ms) == "oo"); Ok("mic: none", Microphones.Toggle(new List<IMic>(), null, ours) == "No microphone found");
+    New(); string pf = Path.Combine(Path.GetTempPath(), "tz-" + Guid.NewGuid().ToString("N")), prog = Path.Combine(pf, "prog"), data = Path.Combine(pf, "data"); Directory.CreateDirectory(prog);
+    string where = Config.PathFor(prog, data); Ok("settings: go to the profile", where == Path.Combine(data, "TrackpadZones", "settings.xml")); new Config { Zones = Config.DefaultZones() }.Save(where); Ok("settings: folder is created on first save", Config.Load(where).Zones.Count == 5);
+    File.WriteAllText(Path.Combine(prog, "settings.xml"), ""); Ok("settings: a file beside the program wins", Config.PathFor(prog, data) == Path.Combine(prog, "settings.xml")); Directory.Delete(pf, true);
     New(); var sf = new SwipeFilter(); const int unk = unchecked((int)0x80098003), badread = unchecked((int)0x80098008);
     Ok("swipe: unknown finger counts", sf.Accept(unk, 0, 1000)); Ok("swipe: repeat of the same swipe doesn't", !sf.Accept(unk, 0, 1300)); Ok("swipe: next one does", sf.Accept(0, 0, 2400));
     Ok("swipe: smudged reads don't", !sf.Accept(badread, 0, 9000) && !sf.Accept(unk, 3, 9000)); Ok("swipe: ..and don't block a good one", sf.Accept(unk, 0, 9100));

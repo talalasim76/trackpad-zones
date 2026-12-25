@@ -257,7 +257,7 @@ namespace TrackpadZones
             del.Margin = new Padding(0, Theme.S(16), 0, 0); edit.Controls.Add(del);
             // Shown while no zone is selected
             home.Dock = DockStyle.Fill; home.ColumnCount = 1;
-            hint.ForeColor = Theme.Dim; hint.Dock = DockStyle.Top; hint.Height = Theme.S(100); hint.Margin = new Padding(0, Theme.S(6), 0, Theme.S(18)); hint.Text = "Select a zone on the trackpad to change it. Drag it to move it, or drag its edges to resize it.\n\nClick an empty spot to come back here.";
+            hint.ForeColor = Theme.Dim; hint.Dock = DockStyle.Top; hint.Height = Theme.S(122); hint.Margin = new Padding(0, Theme.S(6), 0, Theme.S(18)); hint.Text = "Select a zone on the trackpad to change it. Drag it to move it, or drag its edges to resize it.\n\nClick an empty spot to come back here.";
             fingerDoes.Items.AddRange(TapNames); fingerDoes.Margin = new Padding(0);
             fingerApp.AutoSize = false; fingerApp.Dock = DockStyle.Top; fingerApp.Height = Theme.S(32); fingerApp.AutoEllipsis = true; fingerApp.Margin = new Padding(0, Theme.S(8), 0, 0);
             fingerStatus.ForeColor = Theme.Dim; fingerStatus.Dock = DockStyle.Top; fingerStatus.Height = Theme.S(44); fingerStatus.Margin = new Padding(0, Theme.S(8), 0, 0);

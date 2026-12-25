@@ -36,7 +36,8 @@ namespace TrackpadZones
     /// </summary>
     public class TouchReader : IDisposable
     {
-        const int DeviceTouchpad = 2;
+        public const string Connected = "Trackpad connected";
+        const int DeviceTouchpad = 2; const int NotInstalled = unchecked((int)0x80040154); // REGDB_E_CLASSNOTREG
         readonly Engine engine; readonly Func<Config> config;
         readonly AutoResetEvent packetReady = new AutoResetEvent(false);
         readonly ManualResetEvent stop = new ManualResetEvent(false);
@@ -61,7 +62,7 @@ namespace TrackpadZones
             {
                 restart = false;
                 try { Session(); }
-                catch (COMException) { Status("Can't reach the Synaptics trackpad driver. Retrying…"); }
+                catch (COMException x) { Status(x.ErrorCode == NotInstalled ? "This PC has no Synaptics trackpad driver" : "Can't reach the Synaptics trackpad driver. Retrying…"); }
                 catch (InvalidCastException) { Status("Can't reach the Synaptics trackpad driver. Retrying…"); }
                 engine.Reset();
                 if (!restart && stop.WaitOne(3000)) return;
@@ -80,7 +81,7 @@ namespace TrackpadZones
                 var decoder = new PacketDecoder(dev);
                 engine.Aspect = decoder.Aspect;
                 if (dev.SetEventNotification(packetReady.SafeWaitHandle.DangerousGetHandle()) != 0) { Status("The trackpad driver refused access. Retrying…"); return; }
-                Status("Trackpad connected");
+                Status(Connected);
 
                 var waits = new WaitHandle[] { stop, packetReady };
                 while (true)

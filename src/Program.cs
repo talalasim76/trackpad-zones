@@ -6,6 +6,7 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("Trackpad Zones")]
+[assembly: System.Reflection.AssemblyProduct("Trackpad Zones")]
 [assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
 
 namespace TrackpadZones
@@ -86,7 +87,7 @@ namespace TrackpadZones
         void OnPower(object s, PowerModeChangedEventArgs e) { if (e.Mode == PowerModes.Resume) { reader.Restart(); finger.Reconnect(); } }
         void OnSession(object s, SessionSwitchEventArgs e)
         { if (e.Reason == SessionSwitchReason.SessionLock) locked = true; else if (e.Reason == SessionSwitchReason.SessionUnlock) locked = false; else return; finger.Refresh(); }
-        string StatusLine() { return status + (hotkey.Registered ? "   ·   Ctrl+Alt+T turns gestures on or off" : "   ·   Ctrl+Alt+T is used by another program"); }
+        string StatusLine() { return status != TouchReader.Connected ? status : status + (hotkey.Registered ? "   ·   Ctrl+Alt+T: on / off" : "   ·   Ctrl+Alt+T is taken"); }
 
         // Called ~100 times a second on the reader thread, also with no finger down. Only the settings
         // window needs it, so redraw at most ~30 times a second, but always show a lift.

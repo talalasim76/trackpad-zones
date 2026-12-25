@@ -5,8 +5,11 @@ Turns areas of your trackpad into controls. Everything runs on this computer; no
 **You need:** 64-bit Windows 10 or later, and a Synaptics trackpad that uses the Synaptics driver (not a Precision Touchpad).
 Built and tested on one laptop, a ThinkPad L440 with Windows 10.
 
-**Start it:** download this folder, run `build.cmd` once to make `TrackpadZones.exe` (nothing to install), then
-double-click it. It lives in the system tray (near the clock).
+**Get it:** [download TrackpadZones.exe](https://github.com/talalasim76/trackpad-zones/releases/latest/download/TrackpadZones.exe),
+put it anywhere you like, and double-click it. Nothing to install. It lives in the system tray (near the clock).
+
+The program isn't code-signed, so Windows may say "Windows protected your PC" the first time. If you're happy to
+trust it, choose **More info > Run anyway**. Or build it yourself from this code: see the end of this page.
 
 | Do this | To get |
 |---|---|
@@ -51,13 +54,14 @@ and some normal slides near the edge may read as firm. The levels were tuned on 
 ## Good to know
 - Only the place where your finger **first lands** counts, so normal cursor movement into an edge does nothing.
 - Two fingers, or physically pressing the pad, always work as usual.
-- Settings are saved in `settings.xml` next to the program. Delete it to start fresh.
+- Settings are saved in `%APPDATA%\TrackpadZones\settings.xml`. Delete that file to start fresh. To keep them with
+  the program instead, put a `settings.xml` next to it.
 - Needs a Synaptics trackpad with the Synaptics driver (built and tested on a ThinkPad L440). If Windows
   replaces that driver, the app will say it can't find the trackpad.
-- To remove it: untick "Start with Windows", exit, and delete this folder.
+- To remove it: untick "Start with Windows", exit, then delete the program and `%APPDATA%\TrackpadZones`.
 
 ## Changing the code
-Exit the app, then run `build.cmd`. It uses the C# compiler already in Windows. `src/Engine.cs` holds the gesture rules.
+Download the code, exit the app if it is running, then run `build.cmd`. It uses the C# compiler already in Windows. `src/Engine.cs` holds the gesture rules.
 
 ## License
 MIT. See [LICENSE](LICENSE).
