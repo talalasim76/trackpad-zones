@@ -58,3 +58,6 @@ and some normal slides near the edge may read as firm. The levels were tuned on 
 
 ## Changing the code
 Exit the app, then run `build.cmd`. It uses the C# compiler already in Windows. `src/Engine.cs` holds the gesture rules.
+
+## License
+MIT. See [LICENSE](LICENSE).
